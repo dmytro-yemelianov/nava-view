@@ -257,7 +257,7 @@ pub struct Tall {
 }
 
 impl Tall {
-    fn new(w: usize, h: usize) -> Tall {
+    pub(crate) fn new(w: usize, h: usize) -> Tall {
         Tall {
             h,
             px: vec![0; w * h],
@@ -270,7 +270,7 @@ impl Tall {
 
     /// Lays the columns into the picture's rows, some at a time: few enough
     /// to stay in the processor's nearest cache.
-    fn lay(&self, canvas: &mut Canvas) {
+    pub(crate) fn lay(&self, canvas: &mut Canvas) {
         const STRIP: usize = 64;
         let (w, h) = (canvas.width, self.h);
         for (i, strip) in self.px.chunks(STRIP * h).enumerate() {
@@ -287,7 +287,7 @@ impl Tall {
 
 /// Walls, floors and ceilings. Returns each column's depth, and what its ray
 /// went through.
-fn draw_room(fr: &Frame, tall: &mut Tall) -> (Vec<f32>, Vec<Vec<Layer>>) {
+pub(crate) fn draw_room(fr: &Frame, tall: &mut Tall) -> (Vec<f32>, Vec<Vec<Layer>>) {
     let (w, h) = (fr.w, fr.h);
     let (floor, ceiling) = (flat::Rows::new(fr, false), flat::Rows::new(fr, true));
     let shapes = stairs::Shapes::new();

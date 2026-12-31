@@ -318,6 +318,15 @@ impl ViewPage {
         }
     }
 
+    /// Draws all that is round the hero into the buffer: a low, wide picture.
+    pub fn render_around(&mut self) {
+        self.view.render_around(&mut Canvas {
+            width: self.width,
+            height: self.height,
+            pixels: &mut self.buf,
+        });
+    }
+
     /// The indexed buffer of the last frame.
     pub fn indexed(&self) -> Vec<u8> {
         self.buf.clone()

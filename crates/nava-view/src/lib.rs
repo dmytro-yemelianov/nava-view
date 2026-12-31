@@ -8,6 +8,7 @@
 //! small pure crates only, never on the game.
 
 mod acts;
+mod around;
 mod art;
 pub mod art_hand;
 pub mod art_key;
