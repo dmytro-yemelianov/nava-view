@@ -446,6 +446,14 @@ A page that draws its own map there turns the engine's off
 
 The page draws `messages` and `status` over the canvas.
 
+### All round
+
+Beside a flat map the picture shows the whole circle (`View::render_around`,
+`around(true)` in `embed.js`): low and wide, ahead in the middle, behind at
+both ends. It is 16 flat strips, each looking its own way, so nothing is
+stretched. The ways of the compass are named along its top; it has no hands,
+no bar, no frame round a square and no red edges.
+
 There are two layouts (`View::set_hud`). `Bar`, the default,
 gives the bars and numbers the frame's bottom 32 units of 200, with the
 hero's portrait, the `status` lines and the conditions, and draws the

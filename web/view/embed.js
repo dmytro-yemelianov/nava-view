@@ -32,7 +32,8 @@ export async function firstPerson(canvas, stage, done) {
   const ears = new Ears(JSON.parse(sound_keys()));
   ears.listen();
   const frames = new Frames(page, presenter, sizer, ears);
-  let shown = false, last = null, hud = true, heard = () => {};
+  let shown = false, last = null, hud = true, inHall = false, heard = () => {};
+  const reshape = () => sizer.shapeFor(inHall ? 'hall' : hud);
 
   // The engine's pixel under a pointer event.
   const under = (e) => {
@@ -115,7 +116,8 @@ export async function firstPerson(canvas, stage, done) {
     // The hall of heroes, where a game begins (engine `Hall`): `{ title, heroes, hints }` before
     // hero `chosen`; null closes it.
     hall(hall, chosen = 0) {
-      sizer.upright(Boolean(hall));
+      inHall = Boolean(hall);
+      reshape();
       page.set_hall(hall ? JSON.stringify(hall) : '', chosen);
       frames.touch();
       if (hall) art.uploadKeys(page, hallKeys(hall), uploaded);
@@ -124,8 +126,9 @@ export async function firstPerson(canvas, stage, done) {
     hallEnter: () => page.hall_enter(),
     // The number of the hero under a pointer event; -1 for none.
     hallAt: (e) => page.hall_at(...under(e)),
-    // The picture alone, for a small window: no bar, compass or map.
-    bare(on) { hud = !on; frames.touch(); },
+    // The whole circle round the hero, for a low, wide window beside a map: ahead is its middle,
+    // behind are its ends. No bar and no hands; the ways of the compass are named.
+    around(on) { hud = on ? 'around' : true; reshape(); frames.touch(); },
     choose: (lines) => sizer.choose(lines),
     pixels: () => presenter.pixels(),
     size: () => [page.width(), page.height()],

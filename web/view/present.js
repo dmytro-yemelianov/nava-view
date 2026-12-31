@@ -169,7 +169,7 @@ function createWebGlPresenter(canvas, gl) {
     present(page, hud) {
       const w = page.width(), h = page.height();
       ensureSize(w, h);
-      page.render(hud);
+      paint(page, hud);
       // Every frame: a hallucinating hero's palette turns with the clock.
       uploadPalette(page.palette());
       gl.useProgram(prog);
@@ -204,7 +204,7 @@ function createCanvas2dPresenter(canvas) {
         canvas.width = w;
         canvas.height = h;
       }
-      page.render(hud);
+      paint(page, hud);
       const img = new ImageData(new Uint8ClampedArray(page.rgba()), w, h);
       ctx.putImageData(img, 0, 0);
     },
@@ -212,6 +212,12 @@ function createCanvas2dPresenter(canvas) {
       return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     },
   };
+}
+
+// The world with or without the HUD, or `'around'`: the whole circle round the hero.
+function paint(page, hud) {
+  if (hud === 'around') page.render_around();
+  else page.render(hud);
 }
 
 // How much of a picture is not black.

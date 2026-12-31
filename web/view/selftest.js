@@ -66,9 +66,12 @@ async function embedded() {
   view.setMap(false);
   const mapless = await frame();
   expect(differ(whole, mapless), 'the small map stays');
-  view.bare(true);
-  expect(differ(mapless, await frame()), 'the HUD stays over a bare picture');
-  view.bare(false);
+  view.around(true);
+  const [aw, ah] = view.size();
+  expect(aw >= ah * 4, `the picture all round is ${aw} by ${ah}`);
+  expect(litOf(await frame()) > 0.1, 'the picture all round is black');
+  view.around(false);
+  expect(view.size()[0] < view.size()[1] * 4, 'the picture stays low and wide');
   let refused = false;
   try { view.take(JSON.stringify({ ...scene, contract: 99 })); } catch { refused = true; }
   expect(refused, 'a scene of another contract was taken');

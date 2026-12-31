@@ -12,6 +12,8 @@
 //!
 //! `--pick N` asks what to throw, with the inventory as the list and its row N picked.
 //!
+//! `--around` draws the whole circle round the hero, for a low, wide `--size`.
+//!
 //! `--down` looks down at what lies underfoot; `--mark X,Y` points at a square.
 //!
 //! `--facing` is a direction name (`n`, `se`, ...) or C's index 0 to 7
@@ -89,6 +91,7 @@ fn run() -> Result<(), String> {
     let (mut tick, mut assets_dir) = (0u32, None::<String>);
     let mut inventory = None::<usize>;
     let mut pick = None::<usize>;
+    let mut around = false;
     let (mut down, mut mark) = (false, None::<Pos>);
     let mut hud = Layout::default();
     let (mut size, mut scale) = (nava_view::DEFAULT_SIZE, 1usize);
@@ -108,6 +111,7 @@ fn run() -> Result<(), String> {
             "--assets" => assets_dir = Some(val()?),
             "--hud" => hud = Layout::named(&val()?)?,
             "--out" => out = Some(val()?),
+            "--around" => around = true,
             "--down" => down = true,
             "--mark" => {
                 let v = val()?;
@@ -188,7 +192,11 @@ fn run() -> Result<(), String> {
         height: size.1,
         pixels: &mut px,
     };
-    view.render(&mut canvas);
+    if around {
+        view.render_around(&mut canvas);
+    } else {
+        view.render(&mut canvas);
+    }
     write_png(&out, view.palette(), &px, size.0, size.1, scale)
 }
 
