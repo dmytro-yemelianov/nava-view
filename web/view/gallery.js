@@ -1,6 +1,6 @@
 // Art gallery: compares generated art, C's 16x16 tiles (each at x4 pixelated),
 // and a small in-scene render from the wasm engine. Tab 2 lists all C tiles.
-import init, { ViewPage, toml_to_json } from './pkg/nethacked_view_web.js';
+import init, { ViewPage, toml_to_json } from './pkg/nava_view_web.js';
 
 const SW = 240, SH = 150;
 const $ = (id) => document.getElementById(id);

@@ -35,7 +35,7 @@ Counts: main 66, gehennom 22, sokoban 8, mines 6, knox 1.
 
 ## Snapshots
 
-`nethacked-view-snap maps/<name>.json --facing <0..7> --out maps/shots/<name>.png`, 640 x 400,
+`nava-view-snap maps/<name>.json --facing <0..7> --out maps/shots/<name>.png`, 640 x 400,
 facing chosen as the one with the most detail. Minetown's map is a town set into a cave
 the game fills in at random; here the hero stands in its outer lane.
 
@@ -56,7 +56,7 @@ bash scripts/view-maps.sh        # the page's copy, web/view/maps/
 
 `--data DIR` is accepted and unused; `--nethack-src DIR` defaults to `../NetRust/NetHack-5.0.0`
 beside this repository. `--check` rebuilds in memory and exits 1 when `maps/` differs; CI has no C
-tree, so it runs only locally. The tests are `crates/nethacked-view/tests/maps.rs` and
+tree, so it runs only locally. The tests are `crates/nava-view/tests/maps.rs` and
 `page_fixtures.rs`.
 
 NetHack's levels are under the NetHack General Public License (`LICENSE`).

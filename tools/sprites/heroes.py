@@ -64,7 +64,7 @@ def hero_subject(key):
 
 
 # The row of the eyes in each portrait as generated, on its 64 x 64 grid,
-# read off the images. `nethacked-view-art --eyes` moves that row to the
+# read off the images. `nava-view-art --eyes` moves that row to the
 # same place in every portrait, so that the bar's window and the wounds fit
 # them all. A regenerated portrait needs its row read again.
 HERO_EYES = {

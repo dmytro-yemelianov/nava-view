@@ -6,7 +6,7 @@ Read `HANDOVER.md` first, then the card you were given in `docs/cards/`.
 ## Hard rules
 
 1. **The engine reads only the contract.**
-   - The engine reads a `nethacked-scene` scene, never NetHack's glyphs,
+   - The engine reads a `nava-scene` scene, never NetHack's glyphs,
      characters or screen cells.
    - A change to the contract raises `CONTRACT` and gets a new tag
      `scene-v<N>`.

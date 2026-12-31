@@ -1,5 +1,5 @@
 // The self-test of sounds.html (`?selftest=1`), through the page's own controls.
-import { bake, recipes } from './pkg-sounds/nethacked_view_sounds.js';
+import { bake, recipes } from './pkg-sounds/nava_view_sounds.js';
 import { Card, cards, exported, played, readDrafts } from './sounds.js';
 
 const $ = (id) => document.getElementById(id);

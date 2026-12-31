@@ -35,7 +35,7 @@ DEFAULT_MODEL = "gemini-3.1-flash-image"
 DEFAULT_MFLUX_MODEL = "schnell"
 PRICE_PER_IMAGE_512 = 0.022  # USD at imageSize "512", ai.google.dev/gemini-api/docs/pricing
 PRICE_CHECKED_DATE = "2026-12-20"
-RAW_DIR = Path.home() / ".cache/nethacked-view/raw"
+RAW_DIR = Path.home() / ".cache/nava-view/raw"
 ART_DIR = ROOT / "assets/art"
 LEDGER_PATH = ROOT / "assets/art.toml"
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
@@ -242,10 +242,10 @@ def upsert_ledger_row(rows, row):
 
 def ensure_art_bin():
     target = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target"))
-    bin_path = target / "release/nethacked-view-art"
+    bin_path = target / "release/nava-view-art"
     if not bin_path.exists():
         subprocess.run(
-            ["cargo", "build", "--release", "-p", "nethacked-view", "--bin", "nethacked-view-art"],
+            ["cargo", "build", "--release", "-p", "nava-view", "--bin", "nava-view-art"],
             cwd=ROOT,
             check=True,
         )
@@ -261,7 +261,7 @@ def post_process(bin_path, key, raw_path, out_path):
         cmd += ["--turn", str(turn_for(name))]
     res = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if res.returncode != 0:
-        raise RuntimeError(f"nethacked-view-art failed for {key}: {res.stderr.strip()}")
+        raise RuntimeError(f"nava-view-art failed for {key}: {res.stderr.strip()}")
     if res.stdout.strip():
         print(f"  {res.stdout.strip()}")
     return parse_art_metrics(res.stdout)
@@ -291,7 +291,7 @@ def parse_args(argv=None):
     p.add_argument("--force", action="store_true", help="regenerate images that already exist")
     p.add_argument("--reprocess", action="store_true", help="redo the images from the kept raw files")
     p.add_argument("--dry-run", action="store_true", help="validate prompts and print estimate only")
-    p.add_argument("--data", default=DEFAULT_DATA, help="NetHackED data/nethack-5.0 directory")
+    p.add_argument("--data", default=DEFAULT_DATA, help="Nava data/nethack-5.0 directory")
     p.add_argument("--nethack-src", default=DEFAULT_SRC, help="NetHack 5.0 C source directory")
     return p.parse_args(argv)
 

@@ -110,7 +110,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-scene"
+name = "nava-scene"
 version = "0.9.0"
 dependencies = [
  "serde",
@@ -118,10 +118,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-view"
+name = "nava-view"
 version = "0.9.0"
 dependencies = [
- "nethacked-scene",
+ "nava-scene",
  "png",
  "serde",
  "serde_json",
@@ -129,11 +129,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-view-web"
+name = "nava-view-web"
 version = "0.9.0"
 dependencies = [
- "nethacked-scene",
- "nethacked-view",
+ "nava-scene",
+ "nava-view",
  "serde_json",
  "wasm-bindgen",
 ]

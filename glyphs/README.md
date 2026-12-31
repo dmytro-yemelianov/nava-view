@@ -34,7 +34,7 @@ Notes on the data:
 - Altars have one symbol (`S_altar`); the five rows differ by `display.c`'s `altarcolors`.
   Rays and blasts have four and nine symbols and one colour each (`zapcolors`, `explodecolors`).
 - 5.0's tiles include 11 monsters and 2 objects that C compiles out (shimmering dragon,
-  vampire mage, Cerberus, ...); `win/share/tilemap.c`'s `conditionals[]` lists them. NetHackED's
+  vampire mage, Cerberus, ...); `win/share/tilemap.c`'s `conditionals[]` lists them. Nava's
   tables rightly lack them, and their tiles are `[unmatched]`.
 
 ## Regenerate
@@ -44,10 +44,10 @@ python3 tools/glyphs.py      # looks.toml, terrain.toml
 python3 tools/tiles.py       # tiles/, tiles.toml
 ```
 
-Both take `--data DIR` (NetHackED's `data/nethack-5.0`) and `--nethack-src DIR` (NetHack's C
+Both take `--data DIR` (Nava's `data/nethack-5.0`) and `--nethack-src DIR` (NetHack's C
 tree), with those two checkouts' paths as defaults. `--check` rebuilds in memory and exits 1
 when a committed file differs. CI has neither input, so `--check` runs only locally.
-Python is standard library only. The tests are `crates/nethacked-view/tests/glyphs.rs`.
+Python is standard library only. The tests are `crates/nava-view/tests/glyphs.rs`.
 
 ## License
 

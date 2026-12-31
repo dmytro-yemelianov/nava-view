@@ -1,6 +1,6 @@
 // The first-person view page: walks the fixtures with no game behind it.
 // ?selftest=1 runs the page's own code (init, fetch, the frame loop, key events) and reports in #result.
-import init, { ViewPage, sound_keys } from './pkg/nethacked_view_web.js';
+import init, { ViewPage, sound_keys } from './pkg/nava_view_web.js';
 import { ArtStore, sceneKeys } from './art.js';
 import { modalAction, walkAction, REPEAT_MS } from './keys.js';
 import { createPresenter } from './present.js';
@@ -149,7 +149,7 @@ async function interactive() {
   await walker.load(names[0]);
   const presenter = createPresenter($('c'));
   presenter.setFx(fxSelect.value);
-  const ears = new Ears(JSON.parse(sound_keys()), 'nethacked-view.sound');
+  const ears = new Ears(JSON.parse(sound_keys()), 'nava-view.sound');
   ears.listen();
   const sizer = new Sizer(page, presenter, $('stage'), (s, unit) => {
     $('frame').style.setProperty('--u', `${unit}px`);

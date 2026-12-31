@@ -109,20 +109,20 @@ async function sounds(app) {
   $('sound').click();
   $('volume').value = '0.3';
   $('volume').dispatchEvent(new Event('input'));
-  const again = new Ears(['no_such'], 'nethacked-view.sound');
+  const again = new Ears(['no_such'], 'nava-view.sound');
   expect(again.on && again.volume === 0.3, 'the choice was not kept');
   // Files that are not there are silence, not an error.
   await again.arm();
   again.hear([{ key: 'no_such', gain: 1, pan: 0 }]);
   expect(again.loaded === 0 && again.played === 0, 'a missing file played');
   for (const junk of ['{', 'null', '{"on":3,"volume":"loud"}', '{"volume":1e999}']) {
-    localStorage.setItem('nethacked-view.sound', junk);
-    const e = new Ears([], 'nethacked-view.sound');
+    localStorage.setItem('nava-view.sound', junk);
+    const e = new Ears([], 'nava-view.sound');
     expect(e.on === true && e.volume === 0.6, `junk was believed: ${junk}`);
   }
   again.set({ volume: 7 });
   expect(again.volume === 1, 'the volume is over 1');
-  localStorage.removeItem('nethacked-view.sound');
+  localStorage.removeItem('nava-view.sound');
   // The keyboard works the switch and the volume, and then walks again.
   $('menu').open = true;
   await nextFrames(app, 2);

@@ -1,7 +1,7 @@
 //! Bakes `assets/sounds.toml` into `assets/sounds/<key>-<1..3>.wav`.
 //! With `--check` it writes nothing and names each file that differs.
 
-use nethacked_view_sounds::{bake, fault, recipes, VARIANTS};
+use nava_view_sounds::{bake, fault, recipes, VARIANTS};
 use std::path::Path;
 use std::process::ExitCode;
 

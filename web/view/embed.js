@@ -1,6 +1,6 @@
 // The first-person view inside another page: a game's. The page gives scenes and asks for steps
 // and turns; the art, the size and the frames are this module's.
-import init, { ViewPage, sound_keys } from './pkg/nethacked_view_web.js';
+import init, { ViewPage, sound_keys } from './pkg/nava_view_web.js';
 import { ArtStore, hallKeys, sceneKeys } from './art.js';
 import { createPresenter } from './present.js';
 import { Frames, Sizer } from './size.js';

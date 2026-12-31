@@ -1,0 +1,30 @@
+[package]
+name = "nava-view"
+license = "NGPL"
+version = "0.9.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+description = "The first-person view of Nava: a grid raycaster over a nava-scene Scene"
+
+# The engine reads the contract and nothing of the game. A test holds this line.
+[dependencies]
+nava-scene = { path = "../nava-scene" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+png = { version = "0.17", optional = true }
+
+[features]
+default = ["snap"]
+# The snap tool writes PNGs. The wasm build leaves it out.
+snap = ["dep:png"]
+
+[[bin]]
+name = "nava-view-snap"
+path = "src/bin/snap.rs"
+required-features = ["snap"]
+
+[[bin]]
+name = "nava-view-art"
+path = "src/bin/art.rs"
+required-features = ["snap"]

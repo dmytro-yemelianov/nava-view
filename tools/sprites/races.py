@@ -1,5 +1,5 @@
 """The hands of the other races and of women, made from the two pictures of a
-man's arm (crates/nethacked-view/hands/README.md): wider or thinner, of another
+man's arm (crates/nava-view/hands/README.md): wider or thinner, of another
 skin, with a dwarf's hair and an orc's claws.
 
     python3 -I tools/sprites/races.py RAW_DIR OUT_DIR ART_BINARY

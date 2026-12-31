@@ -1,4 +1,4 @@
-"""Shared readers for the glyph and map tools: NetHack's tables, as NetHackED extracted them.
+"""Shared readers for the glyph and map tools: NetHack's tables, as Nava extracted them.
 
 Standard library only. `tomllib` opens files with 'rb'.
 """
@@ -17,7 +17,7 @@ DEFAULT_SRC = str((ROOT / "../NetRust/NetHack-5.0.0").resolve())
 
 def arg_parser(doc):
     p = argparse.ArgumentParser(description=doc)
-    p.add_argument("--data", default=DEFAULT_DATA, help="NetHackED's data/nethack-5.0")
+    p.add_argument("--data", default=DEFAULT_DATA, help="Nava's data/nethack-5.0")
     p.add_argument("--nethack-src", default=DEFAULT_SRC, help="NetHack 5.0's C tree")
     p.add_argument("--check", action="store_true",
                    help="rebuild in memory; exit 1 when the committed files differ")
@@ -67,8 +67,8 @@ def snake(camel):
 
 def contract_enum(root, name):
     """The variant names of a plain enum of the contract, in `snake_case`."""
-    text = (Path(root) / "crates/nethacked-scene/src" / "scene.rs").read_text()
-    text += (Path(root) / "crates/nethacked-scene/src" / "effect.rs").read_text()
+    text = (Path(root) / "crates/nava-scene/src" / "scene.rs").read_text()
+    text += (Path(root) / "crates/nava-scene/src" / "effect.rs").read_text()
     m = re.search(r"pub enum %s \{(.*?)\n\}" % name, text, re.S)
     body = re.sub(r"///.*", "", m.group(1))
     return [snake(v) for v in re.findall(r"^\s*([A-Z]\w*)\s*,", body, re.M)]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds prompts for monsters, objects and textures from NetHack 5.0's data.
 
-Reads NetHackED's TOML tables and NetHack 5.0's dat/data.base encyclopedia.
+Reads Nava's TOML tables and NetHack 5.0's dat/data.base encyclopedia.
 Enforces a deny list so prompts never reference forbidden games, studios,
 or living artists/people.
 """

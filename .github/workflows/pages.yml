@@ -27,12 +27,12 @@ jobs:
         run: curl -sSf https://rustwasm.github.io/wasm-pack/installer/init.sh | sh
       - name: Build the page
         run: |
-          wasm-pack build crates/nethacked-view-web --release --target web --out-dir ../../web/view/pkg
+          wasm-pack build crates/nava-view-web --release --target web --out-dir ../../web/view/pkg
           rm -f web/view/pkg/.gitignore
-          test -s web/view/pkg/nethacked_view_web_bg.wasm
+          test -s web/view/pkg/nava_view_web_bg.wasm
           wasm-pack build tools/sounds --release --target web --out-dir ../../web/view/pkg-sounds
           rm -f web/view/pkg-sounds/.gitignore
-          test -s web/view/pkg-sounds/nethacked_view_sounds_bg.wasm
+          test -s web/view/pkg-sounds/nava_view_sounds_bg.wasm
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web

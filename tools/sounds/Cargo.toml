@@ -1,5 +1,5 @@
 [package]
-name = "nethacked-view-sounds"
+name = "nava-view-sounds"
 license = "NGPL"
 version = "0.1.0"
 edition = "2021"

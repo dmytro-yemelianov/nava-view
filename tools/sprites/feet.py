@@ -1,5 +1,5 @@
 """The feet that kick, made from pictures of a standing leg
-(crates/nethacked-view/hands/README.md): turned so that the toes are up and
+(crates/nava-view/hands/README.md): turned so that the toes are up and
 the sole ahead, the leg bent away from the shin, the skin of every race.
 
     python3 -I tools/sprites/feet.py RAW_DIR OUT_DIR ART_BINARY
