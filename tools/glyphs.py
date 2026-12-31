@@ -7,12 +7,12 @@ looks.toml has one row per look key of the contract's grammar (look.rs):
 "corpse" and "statue" are what a pack or a hand holds, where the contract
 wants an `obj:` key. The last rows are C's generic objects, seen from afar.
 
-The `mon:` and `obj:` keys go to the contract too, crates/nethacked-scene/src/keys.txt.
+The `mon:` and `obj:` keys go to the contract too, crates/nava-scene/src/keys.txt.
 
 terrain.toml has one row per Terrain, Feature, Trap, Ray and Blast of the
 contract (scene.rs, effect.rs), with C's symbol name, its `ch` and `color`.
 
-Inputs: --data (data/nethack-5.0 of NetHackED) and --nethack-src (NetHack's
+Inputs: --data (data/nethack-5.0 of Nava) and --nethack-src (NetHack's
 C tree). Neither exists in CI, so `--check` (rebuild in memory, exit 1 when
 the committed files differ) runs only locally.
 """
@@ -164,7 +164,7 @@ HEAD_T = ("# One row per Terrain, Feature, Trap, Ray and Blast of the contract, 
 def build(data, src):
     rows = looks(data, src)
     return {str(ROOT / "glyphs/looks.toml"): write_rows(HEAD_L, "look", rows),
-            str(ROOT / "crates/nethacked-scene/src/keys.txt"):
+            str(ROOT / "crates/nava-scene/src/keys.txt"):
                 "".join(k + "\n" for k in sorted(r["key"] for r in rows)),
             str(ROOT / "glyphs/terrain.toml"): write_rows(HEAD_T, "row", terrain(data, src))}
 

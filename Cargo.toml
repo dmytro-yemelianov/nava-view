@@ -1,8 +1,8 @@
 [workspace]
 members = [
-    "crates/nethacked-scene",
-    "crates/nethacked-view",
-    "crates/nethacked-view-web",
+    "crates/nava-scene",
+    "crates/nava-view",
+    "crates/nava-view-web",
 ]
 resolver = "2"
 

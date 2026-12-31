@@ -1,6 +1,6 @@
 // The sound gallery: hear every sound of assets/sounds.toml, change it, export the file.
 // tools/sounds, as wasm, bakes a changed sound here just as it later bakes the file.
-import init, { bake, edit, fault, fields, near, read_fx, recipes } from './pkg-sounds/nethacked_view_sounds.js';
+import init, { bake, edit, fault, fields, near, read_fx, recipes } from './pkg-sounds/nava_view_sounds.js';
 
 const VARIANTS = [1, 2, 3], RATE = 22050, WAVES = ['sine', 'sawtooth', 'square', 'triangle'];
 const GROUPS = {
@@ -13,7 +13,7 @@ const GROUPS = {
 const PFXR = 'https://achtaitaipai.github.io/pfxr/?fx=';
 export const selftest = new URLSearchParams(location.search).has('selftest');
 // The self-test must not touch what a person has changed.
-const PLACE = selftest ? 'nethacked-sounds-selftest' : 'nethacked-sounds';
+const PLACE = selftest ? 'nava-sounds-selftest' : 'nava-sounds';
 const $ = (id) => document.getElementById(id);
 
 function make(tag, props = {}, ...children) {

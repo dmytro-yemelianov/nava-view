@@ -9,10 +9,10 @@ This repository is a first-person view of NetHack's levels, in Rust and
 WebAssembly.
 
 The view reads one thing, a **scene**: what the hero knows, square by
-square. The crate `nethacked-scene` defines the scene; it is the contract.
+square. The crate `nava-scene` defines the scene; it is the contract.
 The view knows nothing of the game.
 
-The game is [NetHackED](https://github.com/dmytro-yemelianov/NetHackED),
+The game is [Nava](https://github.com/dmytro-yemelianov/Nava),
 a Rust reimplementation of NetHack 5.0. Later, its card T1 will translate
 the game's state into a scene, and it will pin this repository's contract
 by a tag.
@@ -31,7 +31,7 @@ in terms of screen cells or characters.
    - "The contract";
    - "The engine";
    - "Art".
-4. `crates/nethacked-scene/src/`: the contract itself. It is short.
+4. `crates/nava-scene/src/`: the contract itself. It is short.
 5. The card you are given, in `docs/cards/`.
 
 ## Where it stands
@@ -40,15 +40,15 @@ in terms of screen cells or characters.
 
 | Card | What | Commits here |
 |---|---|---|
-| Contract | `nethacked-scene` `CONTRACT` 1: the scene, looks, effects, checks, and the wire form, pinned byte for byte | `af0cda7`, `241d59e`, `2160efb` |
-| W1 | The engine core: palette and 32 colour maps, a DDA raycaster, floor and ceiling casting, billboards, procedural 64 × 64 textures, an ASCII font, the sketch notation, 11 fixtures, `nethacked-view-snap` | `847130c` |
+| Contract | `nava-scene` `CONTRACT` 1: the scene, looks, effects, checks, and the wire form, pinned byte for byte | `af0cda7`, `241d59e`, `2160efb` |
+| W1 | The engine core: palette and 32 colour maps, a DDA raycaster, floor and ceiling casting, billboards, procedural 64 × 64 textures, an ASCII font, the sketch notation, 11 fixtures, `nava-view-snap` | `847130c` |
 | W2 | `View`: facing, steps, tweens, the effect queue (capped at 1.5 s), hero states, the HUD | `d24b1a5` |
-| W3 | The page: `nethacked-view-web` (wasm-bindgen), `web/view/`, and a headless page check | `23e4094` |
+| W3 | The page: `nava-view-web` (wasm-bindgen), `web/view/`, and a headless page check | `23e4094` |
 | Review | A find-then-refute review found 33 defects. Two were refuted; the other 31 are fixed, each with a test (`docs/reports/RV.md`) | `0386a20` → `43f22b3` |
 | Repository | Moved here with its history; workspace, NGPL, CI, Pages | `3c23d02` |
 | G1 | The glyph catalogue: `glyphs/looks.toml` (1,098 look keys), `glyphs/terrain.toml` (79 rows), 1,515 of C's tiles as PNG with `glyphs/tiles.toml` | see `docs/reports/G1-M1.md` |
 | M1 | 103 example maps from 94 of C's special levels, as scenes in `maps/`, in the page's picker, with five shots | the same |
-| W4 (PR #2) | Manifest (`assets/manifest.toml`), art loading, `nethacked-view-art` post-processor + metrics, wasm loading + `gallery.html`, Gemini + local `mflux` pipeline, 12/12 pilot (3 Nano Banana, 9 `mflux:schnell-q4`, $0 API spend) (`docs/reports/W4.md`) | `b32addf` |
+| W4 (PR #2) | Manifest (`assets/manifest.toml`), art loading, `nava-view-art` post-processor + metrics, wasm loading + `gallery.html`, Gemini + local `mflux` pipeline, 12/12 pilot (3 Nano Banana, 9 `mflux:schnell-q4`, $0 API spend) (`docs/reports/W4.md`) | `b32addf` |
 | Proc-tex (PR #3) | Rich procedural runtime textures (`proc_tex.rs`, `VARIANTS = 4`, beveled masonry, Worley rock/cobbles, moss, pulsing lava veins via `Texture::at_t`, riveted oak doors) (`docs/reports/proc-tex.md`) | `fba1985` |
 | Main proc-art (PR #4) | Dropped `tex:wall:main` and `tex:floor:main` PNG overrides so `main` uses procedural textures; added prompts/scales/billboard mode for 14 furniture sprites | `3e35fd0` |
 | WebGL2 (PR #5) | `web/view/present.js` Cartesian indexed-framebuffer WebGL2 presenter (`R8` + 256×1 RGBA palette, `NEAREST`, ×2/×4 integer scale, matching `pixel-ssh` and `retro-pixel-factory`), 2D fallback, `Res` (`640x400`/`320x200`) and `FX` (`Crisp`/`Grid`/`CRT`) selectors | `a506bf9` |
@@ -76,27 +76,27 @@ Frame times in headless Chrome (wasm):
 | `fixtures/shop` | 1.41 ms | 0.38 ms |
 
 CI is green on `origin/main` (`5665349`), and the page is live at
-<https://dmytro-yemelianov.github.io/nethacked-view/view/>.
+<https://dmytro-yemelianov.github.io/nava-view/view/>.
 
 ### In flight
 
-1. **T2, first person on NetHackED's play page**: branch `feat/view-t2`, worktree `../NetRust/.worktrees/view-t2`, on `feat/m5c` with T1 (NetHackED PR #37, merged). It loads `web/view/embed.js` from the tag `scene-v3.2`. Do **not** touch the `../NetRust` main checkout or its lanes, nor bypass `pre-push`.
-2. **After the font's tag**: NetHackED's `sceneJson` sends the status in English since the font had no Ukrainian letters; with the new tag it can send the game's own language.
+1. **T2, first person on Nava's play page**: branch `feat/view-t2`, worktree `../NetRust/.worktrees/view-t2`, on `feat/m5c` with T1 (Nava PR #37, merged). It loads `web/view/embed.js` from the tag `scene-v3.2`. Do **not** touch the `../NetRust` main checkout or its lanes, nor bypass `pre-push`.
+2. **After the font's tag**: Nava's `sceneJson` sends the status in English since the font had no Ukrainian letters; with the new tag it can send the game's own language.
 
 ### Next
 
 - **Sounds of what is not seen**: contract 6, from C's `Soundeffect` calls
-  (NetHackED marks them `not modelled`). The sounds of what is seen are
+  (Nava marks them `not modelled`). The sounds of what is seen are
   done (`docs/reports/sound.md`); `tools/sounds` pins `rfxr` in the public
   repository `fxed` by commit.
 - **The owner's ear**: `web/view/sounds.html` (`docs/reports/sound.md`) plays
   and changes the sounds; its export goes to `assets/sounds.toml`.
-- NetHackED's play page: a switch for the sound, by `embed.js` `setSound`.
+- Nava's play page: a switch for the sound, by `embed.js` `setSound`.
 - Art, later (the owner, 2026-12-21): first-person item sprites (hand and
   weapon in one image); the inventory icons; the sword's and the
   shield's art.
 - Optional rendering card: software mipmaps (`64 -> 32 -> 16 -> 8`) to compare distant floor/wall filtering at `640 × 400`.
-- An MCP tool in NetHackED that renders a view (the second half of T2).
+- An MCP tool in Nava that renders a view (the second half of T2).
 
 ### Local tools & accounts
 
@@ -114,7 +114,7 @@ These come from the W1 to W3 report.
   for it.
 - **Sprite scale.** It goes by the key's namespace until W4 brings
   `glyphs/looks.toml` sizes in.
-- **Drawbridges** have two states only, open or raised, and NetHackED's
+- **Drawbridges** have two states only, open or raised, and Nava's
   `Tile::Drawbridge` lacks an explicit axis (T1 infers it from `sq` /
   horizontal wall neighbours).
 - **T1 gaps:** `Hero.underwater`, `Hero.riding`, `Creature.ridden` are
@@ -139,19 +139,19 @@ These come from the G1 and M1 report.
 
 Each of these has a test that fails if it breaks.
 
-- **Only the contract.** The engine depends on `nethacked-scene` and on no
+- **Only the contract.** The engine depends on `nava-scene` and on no
   crate of the game (test `the_view_depends_on_no_crate_of_the_game`).
   - Never feed the engine NetHack glyphs, characters or screen cells.
   - If the engine needs something, the contract says it.
 - **Deterministic pixels.** The same scene gives the same bytes on every
   platform, natively and in wasm.
   - So nothing that draws uses `rand`, a clock, `HashMap` order or libm.
-  - Trigonometry comes from `nethacked_scene::trig` and tables (test
+  - Trigonometry comes from `nava_scene::trig` and tables (test
     `no_drawing_code_calls_libm`).
-  - `crates/nethacked-view/tests/goldens.txt` holds hashes for each
+  - `crates/nava-view/tests/goldens.txt` holds hashes for each
     fixture at each of eight facings. When one moves, say which and why.
 - **The wire form.** The scene's JSON is pinned by
-  `crates/nethacked-scene/tests/wire.json`. A change to it is a change to
+  `crates/nava-scene/tests/wire.json`. A change to it is a change to
   the contract (below).
 - **What the hero knows.** A square is seen, remembered or unknown, and
   the engine draws each differently:
@@ -170,11 +170,11 @@ Each of these has a test that fails if it breaks.
 
 The contract is the one interface between two repositories. To change it:
 
-1. Raise `CONTRACT` in `crates/nethacked-scene`, and update `wire.json`
+1. Raise `CONTRACT` in `crates/nava-scene`, and update `wire.json`
    and the design's contract tables, in one pull request.
 2. After the merge, tag that commit `scene-v<N>`. `scene-v1` and
    `scene-v2` are the contract's versions so far. Never move or reuse a tag.
-3. NetHackED then moves its pin, in the same pull request as its
+3. Nava then moves its pin, in the same pull request as its
    translator's change.
 
 Adding a field with a default (`#[serde(default)]`) that old scenes still
@@ -188,10 +188,10 @@ The data comes from NetHack 5.0's C source:
 - the map symbols;
 - the special levels.
 
-On the owner's machine, NetHackED is checked out beside this repository as
+On the owner's machine, Nava is checked out beside this repository as
 `../NetRust`. Two parts of it are inputs here:
 
-- **`../NetRust/data/nethack-5.0/*.toml`** are NetHackED's tables,
+- **`../NetRust/data/nethack-5.0/*.toml`** are Nava's tables,
   extracted from C. They hold 383 monster species and 463 objects. Of the
   species, 41 are neuter, 50 have one sex, and 292 have both, so there
   are 292 female pictures.
@@ -222,7 +222,7 @@ it in a comment as `file.c:line`.
 - **The limit.** The pilot (twelve images, about $0.27) is approved.
   Anything bigger waits for the owner's approval of the pilot. Every run
   takes `--max-images`.
-- **Where images go.** Raw images go to `~/.cache/nethacked-view/raw/`,
+- **Where images go.** Raw images go to `~/.cache/nava-view/raw/`,
   never into the repository. Only the processed 64 × 64 PNGs and their
   ledger are committed.
 
@@ -244,7 +244,7 @@ Run them before each commit. Some rules have no check:
 - no `unsafe`;
 - comments and docs are plain, short English.
 
-When you change a sketch under `crates/nethacked-view/fixtures/`, run
+When you change a sketch under `crates/nava-view/fixtures/`, run
 `scripts/view-fixtures.sh`. The test `page_fixtures` fails until you do.
 
 ## Working rules
@@ -264,16 +264,16 @@ When you change a sketch under `crates/nethacked-view/fixtures/`, run
 - **The owner's calls.** These belong to the owner:
   - the full art run;
   - a contract version;
-  - anything in NetHackED;
+  - anything in Nava;
   - anything that spends money.
 
 ## The history
 
-The commits came from NetHackED's branch `feat/view`, which stays there
-unmerged as an archive. The reports in `docs/reports/` cite NetHackED's
+The commits came from Nava's branch `feat/view`, which stays there
+unmerged as an archive. The reports in `docs/reports/` cite Nava's
 hashes:
 
-| NetHackED | Here | What |
+| Nava | Here | What |
 |---|---|---|
 | `10b18ed5` | `af0cda7` | the contract and the design |
 | `2aa4f5e3` | `241d59e` | the design: one ASCII font |

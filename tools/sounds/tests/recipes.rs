@@ -1,4 +1,4 @@
-use nethacked_view_sounds::{bake, edit, fault, fields, near, read_fx, recipes, Recipe, VARIANTS};
+use nava_view_sounds::{bake, edit, fault, fields, near, read_fx, recipes, Recipe, VARIANTS};
 
 const TEXT: &str = include_str!("../../../assets/sounds.toml");
 const HIT: &str = "2,0.5,0,0.035,0.2,0.12,260,-180,1,0,0,0,0,0,0,0,3000,0,100,50,0,60";

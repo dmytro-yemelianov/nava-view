@@ -117,7 +117,7 @@ def do_monsters(out, share, data):
             out.drop(rel, f"{tag}: C compiles this out (win/share/tilemap.c conditionals[])")
             continue
         if name not in names or sex not in ("male", "female"):
-            out.drop(rel, f"{tag}: monsters.toml (NetHackED's extraction of 383) has no species of that name")
+            out.drop(rel, f"{tag}: monsters.toml (Nava's extraction of 383) has no species of that name")
             continue
         suffix = "#f" if sex == "female" else ""
         ok = out.claim(f"mon:{name}{suffix}", rel)

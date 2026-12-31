@@ -2889,7 +2889,7 @@
 "tiles/mon-goblin-king.png" = "monsters.txt tile 738 (Goblin King,male): C compiles this out (win/share/tilemap.c conditionals[])"
 "tiles/mon-high-elf.f.png" = "monsters.txt tile 765 (High-elf,female): C compiles this out (win/share/tilemap.c conditionals[])"
 "tiles/mon-high-elf.png" = "monsters.txt tile 764 (High-elf,male): C compiles this out (win/share/tilemap.c conditionals[])"
-"tiles/mon-invisible-monster.png" = "monsters.txt tile 788 (invisible monster, nogender): monsters.toml (NetHackED's extraction of 383) has no species of that name"
+"tiles/mon-invisible-monster.png" = "monsters.txt tile 788 (invisible monster, nogender): monsters.toml (Nava's extraction of 383) has no species of that name"
 "tiles/mon-shimmering-dragon.f.png" = "monsters.txt tile 299 (shimmering dragon,female): C compiles this out (win/share/tilemap.c conditionals[])"
 "tiles/mon-shimmering-dragon.png" = "monsters.txt tile 298 (shimmering dragon,male): C compiles this out (win/share/tilemap.c conditionals[])"
 "tiles/mon-vampire-mage.f.png" = "monsters.txt tile 467 (vampire mage,female): C compiles this out (win/share/tilemap.c conditionals[])"

@@ -30,7 +30,7 @@ if [ -z "$chrome" ]; then
   exit 77
 fi
 
-wasm-pack build crates/nethacked-view-web --release --target web --out-dir ../../web/view/pkg >/dev/null
+wasm-pack build crates/nava-view-web --release --target web --out-dir ../../web/view/pkg >/dev/null
 rm -f web/view/pkg/.gitignore
 wasm-pack build tools/sounds --release --target web --out-dir ../../web/view/pkg-sounds >/dev/null
 rm -f web/view/pkg-sounds/.gitignore

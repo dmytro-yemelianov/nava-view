@@ -1,22 +1,22 @@
 # First-person view: the contract and the engine
 
 Status: design, 2026-12-20, at the owner's request. Since 2026-12-20 it
-lives in its own repository, `nethacked-view`, split from NetHackED with its
+lives in its own repository, `nava-view`, split from Nava with its
 history (the owner's answer 4).
 
-- The contract is built: crate `nethacked-scene`, `CONTRACT` 4.
+- The contract is built: crate `nava-scene`, `CONTRACT` 4.
 - The engine side is cards W1 to W4 below; W1 to W3 are built and reviewed.
 - The game side is card T1: a translator from the engine's state to a
-  scene. It lives in NetHackED and depends on this repository's
-  `nethacked-scene` by a tag. It comes after v0.10.0.
+  scene. It lives in Nava and depends on this repository's
+  `nava-scene` by a tag. It comes after v0.10.0.
 
 C references (`display.h:499`, `vision.c:153`) are into NetHack 5.0's
-source. Paths under `crates/nethacked-sim` and `scripts/` that this
-repository lacks are NetHackED's.
+source. Paths under `crates/nava-sim` and `scripts/` that this
+repository lacks are Nava's.
 
 ## Intent
 
-The owner wants to walk NetHackED's levels in first person, the way one walks
+The owner wants to walk Nava's levels in first person, the way one walks
 Doom, Heretic or Hexen. The view is our own engine, in Rust. NetHack's world
 has no heights: every square is on one level, with one floor and one ceiling.
 
@@ -110,7 +110,7 @@ it.
       the fallback symbols and the HUD's numbers. A symbol outside ASCII
       is drawn as a plain marker.
 
-## The contract: `nethacked-scene`, version 9
+## The contract: `nava-scene`, version 9
 
 Version 1 is tagged `scene-v1`; version 2, `scene-v2`, added the hero's hands
 (`Hero.hands`) and the inventory (`Hud.inventory`); version 3 added
@@ -122,11 +122,11 @@ creature's blow (`lunge`); version 9 (this),
 the hero's death (`Hero.dead`). Rings (`uleft`,
 `uright`) and the light in hand wait for a later version.
 
-The types live in `crates/nethacked-scene/src/` (`scene.rs`, `look.rs`,
+The types live in `crates/nava-scene/src/` (`scene.rs`, `look.rs`,
 `effect.rs`). The rules live in
 `src/check.rs` and `src/item.rs`: `Scene::check` for one scene and `check_pair` for two in a row.
 The wire form is serde JSON. Its field names are part of the contract, and
-`crates/nethacked-scene/tests/contract.rs` `the_wire_form_is_fixed`
+`crates/nava-scene/tests/contract.rs` `the_wire_form_is_fixed`
 serializes one scene that sets every field and uses every variant, plus the
 eight `Dir8` names (`w nw n ne e se s sw`), and compares the bytes with the
 committed `tests/wire.json`. A renamed field or variant fails it. Changing the
@@ -204,9 +204,9 @@ too, but it is an object, so the view draws it as a large billboard.
 A change to the contract bumps `CONTRACT`, and both sides change in the
 same pull request.
 
-## The engine: `nethacked-view`
+## The engine: `nava-view`
 
-A library crate. It depends on `nethacked-scene` and on small pure crates
+A library crate. It depends on `nava-scene` and on small pure crates
 only; it never depends on the game. A test reads its `Cargo.toml` to hold
 that line.
 
@@ -455,7 +455,7 @@ A scene that says nothing of the hero (the example maps) has no bar.
 
 ### Test fixtures
 
-`nethacked_view::sketch` reads a short text notation into a `Scene`: a map
+`nava_view::sketch` reads a short text notation into a `Scene`: a map
 legend, a theme, the hero, and lines for creatures, things and effects. It
 is a test notation, not part of the contract. `fixtures/` holds the
 following sketches:
@@ -474,10 +474,10 @@ following sketches:
 
 ### Tools
 
-- `nethacked-view-snap <sketch|json> [--facing N] [--size 640x400]
+- `nava-view-snap <sketch|json> [--facing N] [--size 640x400]
   [--scale 2] --out a.png` renders a scene headless. It also writes the
   sketch's JSON for the page.
-- The new crate `crates/nethacked-view-web` (wasm-bindgen) and the new
+- The new crate `crates/nava-view-web` (wasm-bindgen) and the new
   page `web/view/` walk the fixtures in first person.
   - A walker inside the page moves the hero onto open ground; there is no
     game behind it.
@@ -504,7 +504,7 @@ following sketches:
     downscale away). C's 16 × 16 tiles are too small to stand a square
     high.
   - A species C draws as both sexes gets two pictures (answer 5). From
-    NetHackED's extraction of `monsters.h`: 383 species, of which 41 are
+    Nava's extraction of `monsters.h`: 383 species, of which 41 are
     neuter (`M2_NEUTER`), 50 of one sex (36 `M2_MALE`, 14 `M2_FEMALE`) and
     292 of both, so 292 female pictures come on top. (`glyphs/looks.toml`
     has 380 monster rows and 289 `both` because the three were-creatures
@@ -538,15 +538,15 @@ following sketches:
 
 | Card | Lane | Model | What | Size |
 |---|---|---|---|---|
-| W1 | `view` | Sonnet | `nethacked-view` core: palette and colour maps, procedural textures for each theme, raycaster, floors and ceilings, doors, bars, billboards, light, `sketch`, fixtures, `nethacked-view-snap` | ~1,800 lines |
+| W1 | `view` | Sonnet | `nava-view` core: palette and colour maps, procedural textures for each theme, raycaster, floors and ceilings, doors, bars, billboards, light, `sketch`, fixtures, `nava-view-snap` | ~1,800 lines |
 | W2 | `view` | Sonnet | `View`: facing, `Rel` to `Dir8`, tweens by track, effect queue, hero states, HUD (bars, digits, compass, small map) | ~800 lines |
-| W3 | `view` | Sonnet | new: `nethacked-view-web` and `web/view/`: fixture walker, keys, HTML text over the canvas, `scripts/check-view-page.sh` (headless Chrome), a step in `check-all.sh` | ~600 lines |
+| W3 | `view` | Sonnet | new: `nava-view-web` and `web/view/`: fixture walker, keys, HTML text over the canvas, `scripts/check-view-page.sh` (headless Chrome), a step in `check-all.sh` | ~600 lines |
 | G1, M1 | this repository | Sonnet | the glyph catalogue (`glyphs/`: every look key, C's tiles as PNG) and example maps (`maps/`: C's special levels as scenes); card `docs/cards/G1-M1.md` | ~1,000 lines |
 | W4 | this repository | any agent | the manifest with C's tiles first, PNG loading, the `tools/sprites/` pipeline and a twelve-image pilot; the full run after the owner approves the pilot; card `docs/cards/W4.md` | ~700 lines |
 | W5 | this repository | any agent | the hero's hands in the first-person view, drawn by the engine; card `docs/cards/W5.md` | ~400 lines |
 | W6 | this repository | any agent | the inventory modal, drawn by the engine in pixels; card `docs/cards/W6.md` | ~500 lines |
-| T1 | NetHackED, after its v0.10.0 | Opus | translator: engine state to `Scene` (vision, `lastseentyp`, remembered glyphs, tracks, effects); an oracle record of C's glyphs for each square to check it | priced when planned |
-| T2 | NetHackED, after T1 | Sonnet | play page: Map or First person; MCP `nethacked_render_view` (PNG for agents that see) | |
+| T1 | Nava, after its v0.10.0 | Opus | translator: engine state to `Scene` (vision, `lastseentyp`, remembered glyphs, tracks, effects); an oracle record of C's glyphs for each square to check it | priced when planned |
+| T2 | Nava, after T1 | Sonnet | play page: Map or First person; MCP `nava_render_view` (PNG for agents that see) | |
 
 W1 to W3 run as one batch, in order, with a commit after each. A review
 Workflow (find, then refute, on Opus) reads the branch's diff before the
@@ -558,7 +558,7 @@ merge.
 - Each fixture renders at the eight facings, against golden hashes.
 - The page walks the fixtures. A headless Chrome shot of it is not blank,
   and the console shows no errors.
-- `nethacked-view` depends on no crate of the game. The test of call 1 in
+- `nava-view` depends on no crate of the game. The test of call 1 in
   "The engine" holds this.
 - A 640 × 400 frame renders in under 8 ms natively (release) and under
   16 ms in wasm.
@@ -574,7 +574,7 @@ maps. The game is not behind it until T1.
 - **The contract may miss what the translator needs.** Then `CONTRACT`
   goes to 2.
   - The contract changes here first, under a new tag.
-  - NetHackED moves its pin to that tag in one pull request with the
+  - Nava moves its pin to that tag in one pull request with the
     translator's change.
   - T1 lists the gaps first.
 - **Darkness may look wrong in dark rooms.** Call 6 may not survive real
@@ -604,7 +604,7 @@ maps. The game is not behind it until T1.
    - It holds the contract, the engine and the page, with their history.
    - It also holds the glyph catalogue (every look key, from NetHack's
      data, with C's tiles as the fallback art) and example maps.
-   - NetHackED keeps the translator (T1) and pins this repository's
+   - Nava keeps the translator (T1) and pins this repository's
      contract by a tag.
 5. **Two pictures where C has two:** the contract's `Look.female`.
 6. **Hands and inventory are contract 2; rings and the lantern's light
