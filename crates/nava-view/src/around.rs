@@ -95,7 +95,7 @@ impl View {
             canvas.pixels.fill(0);
             return;
         };
-        let unit = (h / 80).max(1);
+        let unit = (h / 60).max(1);
         let mut cam = self.camera(scene);
         cam.unit = Some(unit);
         cam.mark = None;

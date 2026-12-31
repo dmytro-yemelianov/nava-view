@@ -23,7 +23,7 @@ fn draw(view: &mut View, sketched: &str, facing: Dir8) -> Vec<u8> {
 }
 
 /// The rows between the names of the ways and the mark of what is ahead.
-const WORLD: std::ops::RangeInclusive<usize> = 12..=H - 7;
+const WORLD: std::ops::RangeInclusive<usize> = 20..=H - 12;
 
 /// The middle of the columns where two pictures differ.
 fn differ_at(a: &[u8], b: &[u8]) -> usize {
